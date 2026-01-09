@@ -1,0 +1,54 @@
+{
+  "name": "contacts-app",
+  "version": "1.0.0",
+  "description": "Rehber Uygulaması - Contacts Application",
+  "main": "main.js",
+  "author": {
+    "name": "Kerem Zayim",
+    "url": "https://github.com/KeremZayim"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KeremZayim/contacts-app.git"
+  },
+  "homepage": "https://github.com/KeremZayim",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build-win": "electron-builder --win --x64"
+  },
+  "keywords": [
+    "contacts",
+    "rehber",
+    "electron"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "dependencies": {
+    "papaparse": "^5.4.1"
+  },
+  "build": {
+    "appId": "com.contacts.app",
+    "productName": "Rehber Uygulaması",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "shortcutName": "Rehber Uygulaması"
+    }
+  }
+}

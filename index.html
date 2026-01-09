@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rehber Uygulaması</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="icon.png" type="image/png">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="light-mode">
+    <div id="notification-container"></div>
+
+    <div class="app-wrapper">
+      <header class="main-header">
+        <div class="header-container">
+          <div class="brand">
+            <span class="brand-icon">👤</span>
+            <h1>Rehber Yönetimi</h1>
+          </div>
+          <div class="header-actions">
+            <div class="main-buttons">
+              <button id="addContactBtn" class="btn btn-primary">
+                Yeni Kişi
+              </button>
+              <button id="importBtn" class="btn btn-secondary-outline">
+                İçe Aktar
+              </button>
+              <button id="exportBtn" class="btn btn-success">Dışa Aktar</button>
+            </div>
+            <div class="utility-buttons">
+              <button id="themeToggleBtn" class="btn-circle" title="Tema">
+                🌓
+              </button>
+              <button id="refreshBtn" class="btn-circle" title="Yenile">
+                ↻
+              </button>
+              <button id="dataPathBtn" class="btn-circle" title="Konum">
+                📁
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <div class="toolbar-card">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="İsim, telefon veya e-posta ile ara..."
+            />
+          </div>
+          <div class="toolbar-actions">
+            <select id="sortSelect" class="sort-select">
+              <option value="name-asc">İsim (A-Z)</option>
+              <option value="name-desc">İsim (Z-A)</option>
+              <option value="phone-asc">Telefon (0-9)</option>
+              <option value="phone-desc">Telefon (9-0)</option>
+            </select>
+            <div class="view-toggle">
+              <button id="tableViewBtn" class="view-btn active" title="Izgara">
+                ⊞
+              </button>
+              <button id="listViewBtn" class="view-btn" title="Liste">☰</button>
+            </div>
+            <span id="contactCount" class="count-badge">0 kişi</span>
+          </div>
+        </div>
+
+        <div id="selectionBar" class="selection-bar" style="display: none">
+          <div class="selection-info-wrap">
+            <span id="selectionInfo">0 kişi seçildi</span>
+            <button id="clearSelectionBtn" class="btn-link">Vazgeç</button>
+          </div>
+          <div class="selection-btns">
+            <button id="selectAllBtn" class="btn-secondary-sm">
+              Hepsini Seç
+            </button>
+            <button id="deleteSelectedBtn" class="btn-danger-sm">
+              Seçilenleri Sil (<span id="selectedCount">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div class="contacts-container">
+          <div id="contactsList" class="contacts-grid"></div>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">📭</div>
+          <h2>Henüz kayıt bulunmuyor</h2>
+          <p>Başlamak için yeni bir kişi oluşturun veya dosya içe aktarın.</p>
+        </div>
+      </main>
+    </div>
+
+    <div id="contactModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle">Yeni Kişi Oluştur</h2>
+          <button class="modal-close" onclick="closeContactModal()">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="contactForm">
+            <input type="hidden" id="formContactId" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Ad Soyad *</label
+                ><input type="text" id="formName" required />
+              </div>
+              <div class="form-group">
+                <label>Telefon</label
+                ><input
+                  type="text"
+                  id="formPhone"
+                  placeholder="+90 veya sadece rakam"
+                />
+              </div>
+              <div class="form-group">
+                <label>E-posta</label><input type="email" id="formEmail" />
+              </div>
+              <div class="form-group">
+                <label>Şirket</label><input type="text" id="formCompany" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Notlar</label><textarea id="formNotes" rows="2"></textarea>
+            </div>
+            <div
+              class="modal-actions"
+              style="justify-content: space-between; align-items: center"
+            >
+              <button
+                type="button"
+                id="deleteSingleBtn"
+                class="btn btn-delete-modern"
+                style="display: none"
+              >
+                <span>🗑️</span> Kişiyi Sil
+              </button>
+              <div style="display: flex; gap: 10px; margin-left: auto">
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  onclick="closeContactModal()"
+                >
+                  İptal
+                </button>
+                <button type="submit" class="btn btn-primary">Kaydet</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="deleteConfirmModal" class="modal">
+      <div class="modal-content" style="width: 350px; text-align: center">
+        <div style="font-size: 3rem; margin-bottom: 15px">⚠️</div>
+        <h2 style="margin-bottom: 10px">Emin misiniz?</h2>
+        <p
+          id="deleteConfirmText"
+          style="
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            line-height: 1.5;
+          "
+        >
+          Bu kaydı silmek istediğinizden emin misiniz?
+        </p>
+        <div
+          class="modal-actions"
+          style="justify-content: center; border-top: none"
+        >
+          <button class="btn btn-secondary" onclick="closeDeleteModal()">
+            Vazgeç
+          </button>
+          <button
+            class="btn btn-danger-sm"
+            id="confirmDeleteBtn"
+            style="padding: 12px 30px; border-radius: 12px; font-size: 0.9rem"
+          >
+            Evet, Sil
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="exportModal" class="modal">
+      <div class="modal-content" style="width: 400px">
+        <div class="modal-header"><h2>Rehberi Aktar</h2></div>
+        <div class="modal-body">
+          <form id="exportForm">
+            <div class="form-group" style="margin-bottom: 15px">
+              <label>Dosya İsmi</label>
+              <input type="text" id="exportFileName" />
+            </div>
+            <div class="form-group" style="margin-bottom: 15px">
+              <label>Format</label>
+              <select id="exportFormat" class="sort-select" style="width: 100%">
+                <option value="csv">CSV (Excel)</option>
+                <option value="json">JSON</option>
+              </select>
+            </div>
+            <div class="modal-actions">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                onclick="closeExportModal()"
+              >
+                İptal
+              </button>
+              <button type="submit" class="btn btn-success">Dışa Aktar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <a href="#" id="githubLink" class="github-fixed-link" title="GitHub Profilim">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.042-1.416-4.042-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+        </svg>
+    </a>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

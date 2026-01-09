@@ -1,0 +1,19 @@
+# Bağımlılıklar
+node_modules/
+
+# Derleme/Build çıktıları (EXE dosyaları vb.)
+dist/
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+
+# Log dosyaları
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Yerel veri dosyaları (Rehber verilerinin GitHub'da paylaşılmaması için)
+# Eğer veri dosyanın adını biliyorsan buraya ekle, örneğin:
+contacts.json
