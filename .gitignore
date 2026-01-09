@@ -1,5 +1,6 @@
 # Bağımlılıklar
 node_modules/
+clean/
 
 # Derleme/Build çıktıları (EXE dosyaları vb.)
 dist/
